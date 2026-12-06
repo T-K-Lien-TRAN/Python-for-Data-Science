@@ -1,28 +1,43 @@
+from load_image import ft_load
 from PIL import Image
 import numpy as np
-from numpy import array
-
-
-def ft_load(path: str) -> array:
-    """Loads an image, prints its format, and its pixels
-content in RGB format"""
-    try:
-        if not isinstance(path, str):
-            raise TypeError("The path must be a string")
-        with Image.open(path) as image:
-            if (image.format != "JPEG"):
-                raise ValueError("The format of image must be JPG or JPEG")
-            pixels = np.array(image.convert("RGB"))
-        print("The shape of image is:", pixels.shape)
-        return pixels
-    except (OSError, ValueError, TypeError) as e:
-        print(f"Error: {e}")
-        return None
+import matplotlib.pyplot as plt
 
 
 def main():
-    """Provide an entry point; tests are in tester.py."""
-    pass
+    """Load an image and display a 400-by-400 grayscale crop."""
+    try:
+        pixels = ft_load("animal.jpeg")
+        if pixels is None:
+            return
+
+        print(pixels)
+
+        if pixels.shape[0] < 500 or pixels.shape[1] < 850:
+            raise ValueError(
+                "The image is too small for the selected crop."
+            )
+        # Slice the RGB image: [rows, columns, channels].
+        cropped = pixels[100:500, 450:850, :]
+
+        # Convert the crop from RGB to grayscale.
+        zoomed = np.array(Image.fromarray(cropped).convert("L"))
+
+        # Add the channel dimension.
+        zoomed = np.expand_dims(zoomed, axis=2)
+
+        # Display both possible shapes.
+        print(f"New shape after slicing: {zoomed.shape} or {zoomed.shape[:2]}")
+        print(zoomed)
+
+        plt.imshow(zoomed[:, :, 0], cmap="gray", vmin=0, vmax=255)
+        plt.xlabel("X (pixels)")
+        plt.ylabel("Y (pixels)")
+        plt.title("Zoomed image")
+        plt.show()
+
+    except Exception as error:
+        print(f"Error: {error}")
 
 
 if __name__ == "__main__":
