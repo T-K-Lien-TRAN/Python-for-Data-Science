@@ -3,7 +3,7 @@ import numpy as np
 from numpy import array
 
 
-def ft_load(path: str) -> array:
+def ft_load(path: str, verbose: bool = True) -> array:
     """Loads an image, prints its format, and its pixels
 content in RGB format"""
     try:
@@ -13,7 +13,8 @@ content in RGB format"""
             if (image.format != "JPEG"):
                 raise ValueError("The format of image must be JPG or JPEG")
             pixels = np.array(image.convert("RGB"))
-        print("The shape of image is:", pixels.shape)
+        if verbose:
+            print("The shape of image is:", pixels.shape)
         return pixels
     except (OSError, ValueError, TypeError) as e:
         print(f"Error: {e}")

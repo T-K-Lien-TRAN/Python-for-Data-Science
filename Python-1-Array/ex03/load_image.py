@@ -3,7 +3,7 @@ import numpy as np
 from numpy import array
 
 
-def ft_load(path: str) -> array:
+def ft_load(path: str, verbose: bool = True) -> array:
     """Loads an image, prints its format, and its pixels
 content in RGB format"""
     try:
@@ -13,7 +13,8 @@ content in RGB format"""
             if (image.format != "JPEG"):
                 raise ValueError("The format of image must be JPG or JPEG")
             pixels = np.array(image.convert("RGB"))
-        print("The shape of image is:", pixels.shape)
+        if verbose:
+            print("The shape of image is:", pixels.shape)
         return pixels
     except (OSError, ValueError, TypeError) as e:
         print(f"Error: {e}")
@@ -21,12 +22,9 @@ content in RGB format"""
 
 
 def main():
-    """Provide an entry point; tests are in tester.py."""
-    height = [2.71, 1.15]
-    weight = [165.3, 38.4]
-    bmi = give_bmi(height, weight)
-    print(bmi, type(bmi))
-    print(apply_limit(bmi, 26))
+    """Load landscape.jpg and print its pixel data."""
+
+    print(ft_load("landscape.jpg"))
 
 
 if __name__ == "__main__":
